@@ -1,0 +1,253 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .bc { font-family: var(--font-sans); color: var(--color-text-primary); }
+  .hero-wrap { background: #080A0F; border-radius: var(--border-radius-lg); padding: 32px 28px 48px; margin-bottom: 20px; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 36px; }
+  .logo { font-weight: 500; font-size: 18px; color: #fff; letter-spacing: -0.5px; }
+  .nav-links { display: flex; gap: 20px; font-size: 13px; color: #94A3B8; }
+  .pill { display: inline-flex; background: rgba(255,255,255,0.1); border: 0.5px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 7px 14px; font-size: 12px; color: #FDE68A; margin-bottom: 18px; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: center; }
+  .hero-title { font-size: 36px; font-weight: 500; line-height: 1.0; letter-spacing: -1.5px; color: #fff; margin-bottom: 16px; }
+  .hero-desc { font-size: 14px; line-height: 1.65; color: #94A3B8; margin-bottom: 24px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-y { background: #FACC15; color: #111; border: none; border-radius: var(--border-radius-md); padding: 11px 18px; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .btn-g { background: rgba(255,255,255,0.1); color: #fff; border: 0.5px solid rgba(255,255,255,0.2); border-radius: var(--border-radius-md); padding: 11px 18px; font-size: 13px; cursor: pointer; }
+  .phone-frame { background: #020617; border-radius: 22px; padding: 16px; border: 0.5px solid rgba(255,255,255,0.1); }
+  .phone-top { display: flex; justify-content: space-between; font-size: 11px; color: #64748B; margin-bottom: 14px; }
+  .event-pill { background: linear-gradient(135deg, #7C3AED, #EC4899); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .event-pill small { color: #FCE7F3; font-size: 11px; }
+  .event-pill h3 { color: #fff; font-size: 18px; font-weight: 500; margin: 6px 0 4px; }
+  .event-pill p { color: #FDF2F8; font-size: 12px; }
+  .scan-box { background: #111827; border: 0.5px dashed rgba(255,255,255,0.25); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 12px; color: #fff; }
+  .scan-box small { color: #64748B; font-size: 11px; }
+  .inv-row { display: flex; justify-content: space-between; align-items: center; background: #0F172A; border: 0.5px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px; }
+  .inv-row span { color: #64748B; font-size: 11px; }
+  .inv-row strong { color: #fff; font-size: 12px; }
+  .qty { color: #22C55E; font-weight: 500; font-size: 16px; }
+
+  .section { padding: 28px 0; }
+  .section-title { margin-bottom: 20px; }
+  .section-title h2 { font-size: 24px; font-weight: 500; letter-spacing: -0.8px; line-height: 1.1; margin-bottom: 8px; }
+  .section-title p { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; }
+
+  .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 20px; }
+  .card-icon { width: 36px; height: 36px; border-radius: var(--border-radius-md); background: #F5F3FF; display: grid; place-items: center; margin-bottom: 12px; font-size: 18px; }
+  .card h3 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.55; }
+
+  .dark-section { background: #080A0F; border-radius: var(--border-radius-lg); padding: 28px; margin: 20px 0; }
+  .dark-section h2 { color: #fff; font-size: 24px; font-weight: 500; letter-spacing: -0.8px; margin-bottom: 8px; }
+  .dark-section > p { color: #94A3B8; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .step { background: rgba(255,255,255,0.07); border: 0.5px solid rgba(255,255,255,0.12); border-radius: var(--border-radius-lg); padding: 16px; }
+  .step-num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: #FACC15; color: #111; font-weight: 500; font-size: 13px; margin-bottom: 10px; }
+  .step h3 { color: #fff; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .step p { color: #94A3B8; font-size: 12px; line-height: 1.5; }
+
+  .dashboard { display: grid; grid-template-columns: 200px 1fr; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; margin-top: 16px; }
+  .sidebar { background: #111827; padding: 18px; }
+  .sidebar h4 { color: #fff; font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+  .sb-item { padding: 9px 10px; border-radius: var(--border-radius-md); margin-bottom: 4px; color: #94A3B8; font-size: 12px; cursor: default; }
+  .sb-item.active { background: linear-gradient(135deg, #7C3AED, #EC4899); color: #fff; }
+  .panel { background: var(--color-background-secondary); padding: 18px; }
+  .stats4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 12px; }
+  .stat strong { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.8px; }
+  .stat span { font-size: 11px; color: var(--color-text-secondary); }
+  table { width: 100%; border-collapse: collapse; background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); overflow: hidden; font-size: 12px; }
+  th, td { padding: 10px 12px; border-bottom: 0.5px solid var(--color-border-tertiary); text-align: left; }
+  th { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.4px; }
+  .tag { display: inline-flex; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 500; background: #DCFCE7; color: #166534; }
+  .tag-alert { background: #FEE2E2; color: #991B1B; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  .big-card { border-radius: var(--border-radius-lg); background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); padding: 24px; }
+  .big-card.dark-card { background: #111827; border: none; }
+  .big-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 14px; }
+  .big-card.dark-card h3 { color: #fff; }
+  .big-card ul { padding-left: 16px; color: var(--color-text-secondary); font-size: 13px; line-height: 2; }
+  .big-card.dark-card ul { color: #94A3B8; }
+  .big-card.dark-card p { color: #94A3B8; font-size: 13px; margin-bottom: 12px; }
+
+  .cta-box { background: linear-gradient(135deg, #7C3AED, #EC4899, #F97316); border-radius: var(--border-radius-lg); padding: 40px; text-align: center; margin: 20px 0; }
+  .cta-box h2 { color: #fff; font-size: 22px; font-weight: 500; letter-spacing: -0.6px; margin-bottom: 10px; line-height: 1.2; }
+  .cta-box p { color: #FFE4E6; font-size: 14px; margin-bottom: 20px; }
+
+  .footer { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); padding-top: 16px; border-top: 0.5px solid var(--color-border-tertiary); margin-top: 4px; }
+</style>
+
+<div class="bc">
+  <h2 class="sr-only" style="position:absolute;left:-9999px">BarControl Live — landing page de software de inventario para bares en conciertos</h2>
+
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <div class="nav">
+      <div class="logo">BarControl Live</div>
+      <div class="nav-links">
+        <span>Inventario</span>
+        <span>Meseros</span>
+        <span>Transacciones</span>
+        <span>Cuadre final</span>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <div class="pill"><i class="ti ti-music" style="margin-right:6px;font-size:13px" aria-hidden="true"></i>Software para control de bares en conciertos y eventos masivos</div>
+        <div class="hero-title">Controla cada botella y cerveza vendida en tiempo real.</div>
+        <div class="hero-desc">Una plataforma para promotoras que necesitan saber cuánto licor se vendió por concierto, por barra y por mesero. Cada venta genera una transacción, descuenta inventario digital y permite cuadrar contra inventario físico al cierre.</div>
+        <div class="btn-row">
+          <button class="btn-y">Solicitar demo para promotora</button>
+          <button class="btn-g">Ver flujo operativo</button>
+        </div>
+      </div>
+      <div class="phone-frame">
+        <div class="phone-top"><span>Usuario: Ana / Barra VIP</span><span>En línea</span></div>
+        <div class="event-pill">
+          <small>Concierto activo</small>
+          <h3>Show Nocturno 2026</h3>
+          <p>Inventario asignado · Ventas por transacción · Cuadre por mesero</p>
+        </div>
+        <div class="scan-box">
+          <i class="ti ti-bottle" style="font-size:32px;color:#fff;margin-bottom:6px;display:block" aria-hidden="true"></i>
+          <strong style="color:#fff;font-size:13px">Registrar venta</strong><br>
+          <small>Selecciona producto, cantidad y método de pago.</small>
+        </div>
+        <div class="inv-row"><div><strong>Botella Whisky</strong><br><span>Inventario restante</span></div><div class="qty">18</div></div>
+        <div class="inv-row"><div><strong>Cerveza lata</strong><br><span>Inventario restante</span></div><div class="qty">246</div></div>
+        <div class="inv-row"><div><strong>Vodka botella</strong><br><span>Inventario restante</span></div><div class="qty">12</div></div>
+        <div class="inv-row"><div><strong>Ron botella</strong><br><span>Inventario restante</span></div><div class="qty">21</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEMA -->
+  <div class="section">
+    <div class="section-title">
+      <h2>El problema: al final del concierto nadie sabe exactamente dónde se perdió el inventario.</h2>
+      <p>En eventos masivos, el licor se mueve rápido: varias barras, varios meseros, varios métodos de pago y productos de alto valor. Si el control es manual, el cierre depende de hojas, memoria y conteos físicos tardíos.</p>
+    </div>
+    <div class="cards3">
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-receipt" aria-hidden="true" style="color:#7C3AED"></i></div>
+        <h3>Ventas poco trazables</h3>
+        <p>Sin una transacción digital por venta, es difícil saber qué vendió cada mesero y en qué momento.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-package" aria-hidden="true" style="color:#7C3AED"></i></div>
+        <h3>Inventario vulnerable</h3>
+        <p>Botellas y cervezas salen de bodega, pero no siempre existe trazabilidad clara hasta la venta final.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="ti ti-alert-triangle" aria-hidden="true" style="color:#7C3AED"></i></div>
+        <h3>Cuadres lentos</h3>
+        <p>El cierre puede tardar horas comparando inventario inicial, ventas reportadas y sobrantes físicos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLUJO -->
+  <div class="dark-section">
+    <h2>Cómo funciona en operación real</h2>
+    <p>Cada mesero entra con su propio usuario. Cada venta genera una transacción. Cada transacción descuenta inventario automáticamente. Al final, el sistema compara lo vendido contra lo que quedó físicamente.</p>
+    <div class="flow">
+      <div class="step"><div class="step-num">1</div><h3>Carga inicial</h3><p>Se registra inventario por concierto, barra, producto, botella, caja o unidad.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Usuarios por mesero</h3><p>Cada vendedor tiene acceso individual y queda responsable de sus transacciones.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Venta por transacción</h3><p>El mesero registra producto, cantidad, precio y método de pago.</p></div>
+      <div class="step"><div class="step-num">4</div><h3>Cuadre final</h3><p>El sistema compara inventario digital, ventas generadas y conteo físico restante.</p></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="section">
+    <div class="section-title">
+      <h2>Dashboard por concierto</h2>
+      <p>Una vista ejecutiva para producción, administración, bodega y gerencia de la promotora.</p>
+    </div>
+    <div class="dashboard">
+      <aside class="sidebar">
+        <h4>BarControl Live</h4>
+        <div class="sb-item active">Resumen del concierto</div>
+        <div class="sb-item">Inventario inicial</div>
+        <div class="sb-item">Ventas por mesero</div>
+        <div class="sb-item">Transacciones</div>
+        <div class="sb-item">Cuadre de barra</div>
+        <div class="sb-item">Reportes</div>
+      </aside>
+      <main class="panel">
+        <div class="stats4">
+          <div class="stat"><strong>Q184K</strong><span>Ventas generadas</span></div>
+          <div class="stat"><strong>1,842</strong><span>Transacciones</span></div>
+          <div class="stat"><strong>96%</strong><span>Inventario cuadrado</span></div>
+          <div class="stat"><strong>4</strong><span>Alertas de diferencia</span></div>
+        </div>
+        <table>
+          <thead><tr><th>Mesero</th><th>Barra</th><th>Trans.</th><th>Total</th><th>Cuadre</th></tr></thead>
+          <tbody>
+            <tr><td>Ana Morales</td><td>VIP</td><td>286</td><td>Q32,840</td><td><span class="tag">Cuadrado</span></td></tr>
+            <tr><td>Carlos Díaz</td><td>General A</td><td>342</td><td>Q27,510</td><td><span class="tag">Cuadrado</span></td></tr>
+            <tr><td>María López</td><td>General B</td><td>301</td><td>Q25,960</td><td><span class="tag tag-alert">Diferencia</span></td></tr>
+            <tr><td>José Pérez</td><td>Backstage</td><td>118</td><td>Q19,300</td><td><span class="tag">Cuadrado</span></td></tr>
+          </tbody>
+        </table>
+      </main>
+    </div>
+  </div>
+
+  <!-- MÓDULOS -->
+  <div class="section">
+    <div class="section-title">
+      <h2>Módulos clave</h2>
+      <p>Diseñado para eventos donde el control de bebidas impacta directamente la rentabilidad.</p>
+    </div>
+    <div class="cards3">
+      <div class="card"><div class="card-icon"><i class="ti ti-user" aria-hidden="true" style="color:#7C3AED"></i></div><h3>Usuarios por mesero</h3><p>Accesos individuales para identificar ventas, productos movidos y diferencias por persona.</p></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-beer" aria-hidden="true" style="color:#7C3AED"></i></div><h3>Inventario digital</h3><p>Control por producto, presentación, barra, bodega, lote o concierto.</p></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-credit-card" aria-hidden="true" style="color:#7C3AED"></i></div><h3>Transacciones de venta</h3><p>Cada venta queda registrada con producto, cantidad, precio, usuario, hora y método de pago.</p></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-trending-down" aria-hidden="true" style="color:#7C3AED"></i></div><h3>Descuento automático</h3><p>El sistema descuenta del inventario digital cada botella o cerveza vendida.</p></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-search" aria-hidden="true" style="color:#7C3AED"></i></div><h3>Alertas de diferencia</h3><p>Detecta diferencias entre inventario esperado, ventas generadas y conteo físico.</p></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-chart-bar" aria-hidden="true" style="color:#7C3AED"></i></div><h3>Reportes por concierto</h3><p>Ventas por barra, mesero, producto, método de pago y rentabilidad del evento.</p></div>
+    </div>
+  </div>
+
+  <!-- VALOR + MODELO -->
+  <div class="section" style="padding-top:0">
+    <div class="two-col">
+      <div class="big-card">
+        <h3>Valor para la promotora</h3>
+        <ul>
+          <li>Reduce pérdidas por inventario mal controlado.</li>
+          <li>Permite responsabilizar ventas por mesero y barra.</li>
+          <li>Da visibilidad en tiempo real durante el concierto.</li>
+          <li>Acelera el cierre administrativo del evento.</li>
+          <li>Detecta productos más vendidos y mejores puntos de venta.</li>
+        </ul>
+      </div>
+      <div class="big-card dark-card">
+        <h3>Modelo comercial sugerido</h3>
+        <p>Ideal como software por evento o suscripción mensual para promotoras con calendario constante.</p>
+        <ul>
+          <li>Setup inicial por promotora.</li>
+          <li>Costo por concierto activado.</li>
+          <li>Usuarios ilimitados por evento según plan.</li>
+          <li>Soporte operativo durante montaje y cierre.</li>
+          <li>Dashboard histórico de todos los conciertos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h2>Menos inventario perdido. Más control por concierto. Cierres más rápidos.</h2>
+    <p>BarControl Live convierte cada venta de licor en una transacción trazable y cada botella en un dato que se puede auditar.</p>
+    <button class="btn-y">Presentar idea a promotora</button>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>BarControl Live · Software para bares en conciertos</span>
+    <span>Inventario · Transacciones · Meseros · Cuadre final</span>
+  </div>
+</div>
